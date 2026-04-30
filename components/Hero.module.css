@@ -1,0 +1,144 @@
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 700px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.videoBg,
+.imageBg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.imageBg {
+  position: absolute;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.52);
+  /* Gradient: slightly more opaque at top for logo readability */
+  background: linear-gradient(
+    to bottom,
+    rgba(10,10,10,0.62) 0%,
+    rgba(10,10,10,0.38) 40%,
+    rgba(10,10,10,0.55) 80%,
+    rgba(10,10,10,0.85) 100%
+  );
+  z-index: 1;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 24px;
+  max-width: 1000px;
+  /* Push content slightly upward so logo sits upper-center */
+  margin-top: -80px;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.8rem, 8vw, 7rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #fff;
+  line-height: 1.05;
+  margin-bottom: 28px;
+  /* Sky-merge effect: top edges fade into the footage */
+  -webkit-mask-image: linear-gradient(to bottom, rgba(255,255,255,0.55) 0%, rgba(255,255,255,1) 30%);
+  mask-image: linear-gradient(to bottom, rgba(255,255,255,0.55) 0%, rgba(255,255,255,1) 30%);
+  /* Subtle sky-toned text shadow */
+  text-shadow:
+    0 -4px 24px rgba(120,160,200,0.22),
+    0 2px 8px rgba(0,0,0,0.45);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.letter {
+  display: inline-block;
+}
+
+.space {
+  display: inline-block;
+  width: 0.35em;
+}
+
+.tagline {
+  font-family: var(--font-body);
+  font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+  color: rgba(255,255,255,0.92);
+  font-style: italic;
+  line-height: 1.5;
+  margin-bottom: 36px;
+  max-width: 600px;
+}
+
+.ctaWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.cta {
+  font-size: 0.92rem;
+  padding: 18px 44px;
+  border-radius: 4px;
+}
+
+.microText {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ash);
+  letter-spacing: 0.05em;
+}
+
+.scrollIndicator {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.chevron {
+  animation: pulseChevron 1.8s ease-in-out infinite;
+}
+
+@media (max-width: 768px) {
+  .content {
+    margin-top: -40px;
+  }
+
+  .logo {
+    font-size: clamp(2rem, 12vw, 3.5rem);
+    letter-spacing: 0.1em;
+  }
+
+  .tagline {
+    font-size: 1.1rem;
+  }
+
+  .cta {
+    padding: 16px 28px;
+    font-size: 0.8rem;
+  }
+}

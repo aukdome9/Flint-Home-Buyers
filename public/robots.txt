@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /thank-you/
+Disallow: /get-my-offer/confirmation/
+
+Sitemap: https://flinthousebuyers.com/sitemap.xml

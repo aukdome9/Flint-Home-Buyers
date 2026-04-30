@@ -1,0 +1,53 @@
+.trustBar {
+  background: #161614;
+  padding: 18px 32px;
+  border-top: 1px solid rgba(196,142,52,0.15);
+  border-bottom: 1px solid rgba(196,142,52,0.15);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-width: max-content;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+}
+
+.dot {
+  color: #C48E34;
+  font-size: 1.2rem;
+  margin: 0 18px;
+  line-height: 1;
+}
+
+.text {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.82);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .trustBar {
+    padding: 14px 20px;
+  }
+  .text {
+    font-size: 0.62rem;
+  }
+  .dot {
+    margin: 0 12px;
+  }
+}
